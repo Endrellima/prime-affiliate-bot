@@ -1,0 +1,19 @@
+name: Leo - Horario Comercial
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 12-21 * * 1-5"
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar Léo
+        run: python main.py
